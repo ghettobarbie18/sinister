@@ -4,29 +4,36 @@
 .malzair-post {
     width: 600px;
     max-width: 100%;
-    min-height: 650px;
     margin: 40px auto;
-    padding: 35px;
+    padding: 30px;
     box-sizing: border-box;
-    background:
-    linear-gradient(rgba(12, 8, 43, .42), rgba(9, 7, 31, .72)),
-    url('https://i.imgur.com/jBWFg8z.png') center 25% / cover no-repeat;
-    border: 1px solid #34316f;
+    background: linear-gradient(
+        145deg,
+        #17143f 0%,
+        #25215e 35%,
+        #343477 65%,
+        #17132f 100%
+    );
+    border: 1px solid #48427f;
     box-shadow: 0 0 25px rgba(48, 56, 185, .35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
 }
 
+/* TEXTBOX ABOVE IMAGE */
 .malzair-post-overlay {
     width: 100%;
     padding: 35px;
     box-sizing: border-box;
-    background: rgba(10, 8, 37, .86);
+    background: linear-gradient(
+        160deg,
+        rgba(12, 10, 42, .96),
+        rgba(35, 31, 86, .94),
+        rgba(17, 14, 52, .97)
+    );
     border: 1px solid rgba(119, 112, 220, .65);
-    box-shadow: inset 0 0 30px rgba(62, 65, 165, .12);
+    box-shadow: inset 0 0 30px rgba(62, 65, 165, .18);
 }
 
+/* TITLE */
 .malzair-post-title {
     padding-bottom: 20px;
     margin-bottom: 25px;
@@ -39,6 +46,7 @@
     text-shadow: 0 0 12px #4546c5;
 }
 
+/* POST TEXT */
 .malzair-post-text {
     padding: 10px;
     font-family: 'Cormorant Garamond', serif;
@@ -52,6 +60,7 @@
     margin-top: 20px;
 }
 
+/* FOOTER */
 .malzair-post-footer {
     margin-top: 25px;
     padding-top: 18px;
@@ -59,6 +68,22 @@
     font-family: 'Cinzel', serif;
     font-size: 9px;
     letter-spacing: 3px;
-    color: #7776cf;
+    color: #aaa5ff;
     border-top: 1px solid #48427f;
+}
+
+/* IMAGE BELOW TEXTBOX */
+.malzair-post-image {
+    width: 100%;
+    height: 350px;
+    margin-top: 25px;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(20, 16, 65, .05),
+            rgba(12, 8, 43, .25)
+        ),
+        url('https://i.imgur.com/jBWFg8z.png') center 25% / cover no-repeat;
+    border: 1px solid #48427f;
+    box-shadow: 0 0 20px rgba(48, 56, 185, .3);
 }
