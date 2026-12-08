@@ -21,13 +21,13 @@
     box-sizing: border-box;
     position: relative;
     isolation: isolate;
-    border-radius: 80px 80px 0px 0px;
+    border-radius: 100px 100px 0px 0px;
     border: 5px solid transparent;
     background:
         linear-gradient(
             to top,
             rgba(10, 8, 40, 1) 0%,
-            rgba(17, 14, 62, .97) 10%,
+            rgba(17, 14, 62, .97) 0%,
             rgba(35, 31, 99, .85) 25%,
             rgba(35, 31, 99, .35) 70%,
             rgba(12, 8, 43, .05) 100%
@@ -40,17 +40,17 @@
     justify-content: flex-end;
 }
 
-/* MOVING ARTSTATION BORDER */
+/* MOVING BORDER */
 .vv-post::before {
     content: "";
     position: absolute;
     inset: -5px;
     z-index: -1;
-    border-radius: 80px 80px 0px 0px;
-    padding: 15px;
+    border-radius: 100px 100px 0px 0px;
+    padding: 20px;
     box-sizing: border-box;
 
-    background-image: url("https://cdnb.artstation.com/p/assets/images/images/072/239/299/large/shoonyah-its-a-trap-abstract-h-360-an1-5k.jpg?1706900767");
+    background-image: url("https://images.pexels.com/photos/9669088/pexels-photo-9669088.jpeg?_gl=1*vxwtp7*_ga*NDkyMzgzNjE0LjE3OTY3NzEyODc.*_ga_8JE65Q40S6*czE3OTY3NzEyODckbzEkZzEkdDE3OTY3NzE0NTIkajU5JGwwJGgw");
     background-position: center;
     background-size: 200% 200%;
     background-repeat: no-repeat;
