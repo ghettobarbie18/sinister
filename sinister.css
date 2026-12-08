@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
-.malzair-post {
+.vv-post {
     width: 600px;
     max-width: 100%;
     min-height: 750px;
@@ -25,7 +25,7 @@
 }
 
 /* TEXTBOX */
-.malzair-post-overlay {
+.vv-post-overlay {
     width: 100%;
     padding: 35px;
     box-sizing: border-box;
@@ -35,7 +35,7 @@
 }
 
 /* TITLE */
-.malzair-post-title {
+.vv-post-title {
     padding-bottom: 20px;
     margin-bottom: 25px;
     text-align: center;
@@ -48,7 +48,7 @@
 }
 
 /* POST TEXT */
-.malzair-post-text {
+.vv-post-text {
     padding: 10px;
     font-family: 'Cormorant Garamond', serif;
     font-size: 19px;
@@ -57,12 +57,12 @@
     text-align: justify;
 }
 
-.malzair-post-text p {
+.vv-post-text p {
     margin-top: 20px;
 }
 
 /* FOOTER */
-.malzair-post-footer {
+.vv-post-footer {
     margin-top: 25px;
     padding-top: 18px;
     text-align: center;
