@@ -29,6 +29,7 @@
             rgba(12, 8, 43, .05) 100%
         ),
         url('https://i.imgur.com/jBWFg8z.png') center top / cover no-repeat;
+    border-radius: 50px;
     border: 1px solid #34316f;
     box-shadow: 0 0 25px rgba(48, 56, 185, .35);
     display: flex;
@@ -36,6 +37,26 @@
     justify-content: flex-end;
 }
 
+/* MOVING BORDER IMAGE */
+.vv-post::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background-image: url("https://cdnb.artstation.com/p/assets/images/images/072/239/299/large/shoonyah-its-a-trap-abstract-h-360-an1-5k.jpg?1706900767");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M 10,0 H 90 A 10,10 0 0 0 100,10 V 90 A 10,10 0 0 0 90,100 H 10 A 10,10 0 0 0 0,90 V 10 A 10,10 0 0 0 10,0 Z'/%3E%3C/svg%3E");
+
+    -webkit-mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    pointer-events: none;
+}
+    
 /* TEXTBOX */
 .vv-post-overlay {
     width: 100%;
