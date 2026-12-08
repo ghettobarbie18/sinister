@@ -9,40 +9,44 @@
     box-sizing: border-box;
     position: relative;
     isolation: isolate;
-    border-radius: 100px 100px 0px 0px;
+    overflow: visible;
+
+    border-radius: 50px;
     border: 5px solid transparent;
+
     background:
         linear-gradient(
             to top,
             rgba(10, 8, 40, 1) 0%,
-            rgba(17, 14, 62, .97) 0%,
-            rgba(35, 31, 99, .85) 25%,
+            rgba(17, 14, 62, .97) 25%,
+            rgba(35, 31, 99, .85) 45%,
             rgba(35, 31, 99, .35) 70%,
             rgba(12, 8, 43, .05) 100%
         ),
         url('https://i.imgur.com/jBWFg8z.png') center top / cover no-repeat;
-    background-clip: padding-box;
+
     box-shadow: 0 0 25px rgba(48, 56, 185, .35);
+
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
 }
 
-/* FIXED MOVING BORDER IMAGE */
+/* ARTSTATION PARALLAX BORDER */
 .vv-post::before {
     content: "";
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 610px;
-    height: 760px;
-    z-index: 0;
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    padding: 5px;
+    border-radius: 50px;
+    box-sizing: border-box;
 
-    background-image: url("https://images.pexels.com/photos/14454126/pexels-photo-14454126.jpeg?_gl=1*8676ay*_ga*NDkyMzgzNjE0LjE3OTY3NzEyODc.*_ga_8JE65Q40S6*czE3OTY3NzEyODckbzEkZzEkdDE3OTY3NzE5OTgkajM1JGwwJGgw");
-    background-position: center;
-    background-size: cover;
+    background-image: url("https://images.pexels.com/photos/19534015/pexels-photo-19534015.jpeg?_gl=1*mbxdz9*_ga*NDkyMzgzNjE0LjE3OTY3NzEyODc.*_ga_8JE65Q40S6*czE3OTY3NzEyODckbzEkZzEkdDE3OTY3NzMyMzAkajI5JGwwJGgw");
+    background-size: 150% 180%;
+    background-position: center top;
     background-repeat: no-repeat;
+    background-attachment: scroll;
 
     -webkit-mask:
         linear-gradient(#fff 0 0) content-box,
@@ -50,8 +54,22 @@
     -webkit-mask-composite: xor;
     mask-composite: exclude;
 
-    padding: 5px;
     pointer-events: none;
+
+    animation: vv-parallax 1s linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+}
+
+/* SCROLLING BORDER MOVEMENT */
+@keyframes vv-parallax {
+    from {
+        background-position: center top;
+    }
+
+    to {
+        background-position: center bottom;
+    }
 }
 
 /* TEXTBOX */
