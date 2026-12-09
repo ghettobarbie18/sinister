@@ -10,155 +10,240 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
 
-.vv-post {
+/* MIDNIGHT SOVEREIGN */
+
+.vv-template {
     width: 600px;
     max-width: 100%;
-    min-height: 750px;
+    min-height: 760px;
     margin: 40px auto;
     padding: 0;
-    box-sizing: border-box;
     position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
     isolation: isolate;
-    overflow: visible;
-
-    border-radius: 100px 100px 0px 0px;
-    border: 5px solid black;
+    border-radius: 18px;
+    border: 1px solid #514b9b;
 
     background:
         linear-gradient(
             to top,
-            rgba(10, 8, 40, 1) 0%,
-            rgba(17, 14, 62, .97) 0%,
-            rgba(35, 31, 99, .85) 25%,
-            rgba(35, 31, 99, .35) 70%,
-            rgba(12, 8, 43, .05) 100%
+            rgba(8, 5, 29, 1) 0%,
+            rgba(15, 9, 49, .98) 25%,
+            rgba(25, 15, 76, .88) 45%,
+            rgba(22, 15, 70, .25) 75%,
+            rgba(8, 5, 29, .05) 100%
         ),
-        url('https://i.imgur.com/jBWFg8z.png') center top / cover no-repeat;
+        url('PASTE-YOUR-IMGUR-IMAGE-URL-HERE')
+        center top / cover no-repeat;
 
-    box-shadow: 0 0 25px rgba(48, 56, 185, .35);
+    box-shadow:
+        0 0 20px rgba(60, 49, 190, .35),
+        0 0 55px rgba(32, 26, 110, .25);
 
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
 }
 
-/* ARTSTATION PARALLAX BORDER */
-.vv-post::before {
+/* OUTER GLOW */
+
+.vv-template::before {
     content: "";
     position: absolute;
-    inset: -5px;
-    z-index: -1;
-    padding: 20px;
-    border-radius: 200px 200px 0px 0px;
-    box-sizing: border-box;
-
-    background-image: url("https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExOXUxN2R3MXFrbmcxNjRwcjdwczhlc3dzMTloNmMycWRnaTA0MWN1biZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3bc8pP1rVdfgN1uoMV/giphy.gif");
-    background-size: 150% 180%;
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-attachment: scroll;
-
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-
+    inset: 0;
+    border: 1px solid rgba(150, 143, 255, .55);
+    border-radius: 18px;
+    box-shadow:
+        inset 0 0 25px rgba(81, 72, 205, .25),
+        inset 0 0 70px rgba(9, 5, 35, .4);
     pointer-events: none;
-
-    animation: vv-parallax 1s linear both;
-    animation-timeline: view();
-    animation-range: cover 0% cover 100%;
+    z-index: 2;
 }
 
-/* SCROLLING BORDER MOVEMENT */
-@keyframes vv-parallax {
-    from {
-        background-position: center top;
-    }
+/* INNER CONTENT */
 
-    to {
-        background-position: center bottom;
-    }
-}
-
-/* TEXTBOX */
-.vv-post-overlay {
+.vv-content {
     width: 100%;
-    padding: 35px;
+    padding: 45px;
     box-sizing: border-box;
     position: relative;
     z-index: 1;
-    background: transparent;
-    border: none;
-    box-shadow: none;
 }
 
-/* TITLE */
-.vv-post-title {
-    padding-bottom: 20px;
-    margin-bottom: 25px;
+/* TOP DECORATIVE LINE */
+
+.vv-line {
+    width: 90px;
+    height: 1px;
+    margin: 0 auto 22px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #aaa3ff,
+        transparent
+    );
+}
+
+/* MAIN TITLE */
+
+.vv-title {
+    margin: 0 0 12px;
     text-align: center;
     font-family: 'Cinzel', serif;
-    font-size: 19px;
-    letter-spacing: 4px;
-    color: #aaa5ff;
-    border-bottom: 1px solid rgba(119, 112, 220, .5);
-    text-shadow: 0 0 12px #4546c5;
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #d4d0ff;
+    text-shadow:
+        0 0 8px rgba(118, 106, 255, .9),
+        0 0 20px rgba(69, 66, 207, .6);
 }
 
-/* POST TEXT */
-.vv-post-text {
-    padding: 10px;
+/* SUBTITLE */
+
+.vv-subtitle {
+    margin-bottom: 30px;
+    text-align: center;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 19px;
-    line-height: 1.8;
-    color: #d0cce5;
-    text-align: justify;
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: 4px;
+    color: #918bc9;
 }
 
-.vv-post-text p {
-    margin-top: 20px;
+/* TEXT DIVIDER */
+
+.vv-divider {
+    width: 100%;
+    height: 1px;
+    margin: 20px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(130, 119, 226, .65),
+        transparent
+    );
+}
+
+/* POSTING TEXT */
+
+.vv-text {
+    padding: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.8;
+    text-align: justify;
+    color: #d5d0e9;
+    text-shadow: 0 1px 5px #08051d;
+}
+
+.vv-text p {
+    margin: 0 0 20px;
+}
+
+/* EMPHASIZED WORDS */
+
+.vv-text b,
+.vv-text strong {
+    color: #aaa4ff;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(107, 96, 255, .5);
+}
+
+.vv-text i,
+.vv-text em {
+    color: #a9a3d7;
 }
 
 /* FOOTER */
-.vv-post-footer {
-    margin-top: 25px;
-    padding-top: 18px;
+
+.vv-footer {
+    margin-top: 30px;
     text-align: center;
     font-family: 'Cinzel', serif;
     font-size: 9px;
-    letter-spacing: 3px;
-    color: #9290e8;
-    border-top: 1px solid rgba(119, 112, 220, .5);
+    letter-spacing: 4px;
+    color: #8882c9;
+}
+
+/* BOTTOM ORNAMENT */
+
+.vv-ornament {
+    width: 55px;
+    height: 1px;
+    margin: 18px auto 0;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #7770d9,
+        transparent
+    );
+}
+
+/* MOBILE / MYBB COMPATIBILITY */
+
+@media screen and (max-width: 620px) {
+    .vv-template {
+        width: 100%;
+        min-height: 700px;
+        border-radius: 10px;
+    }
+
+    .vv-content {
+        padding: 25px;
+    }
+
+    .vv-title {
+        font-size: 20px;
+        letter-spacing: 4px;
+    }
+
+    .vv-text {
+        font-size: 18px;
+    }
 }
 </style>
 </head>
 
 <body>
-<div class="vv-post">
 
-    <div class="vv-post-overlay">
+<div class="vv-template">
+    <div class="vv-content">
 
-        <div class=vv-post-title">
-            CHARACTER NAME
+        <div class="vv-line"></div>
+
+        <div class="vv-title">
+            The Midnight Sovereign
         </div>
 
-        <div class="vv-post-text">
-            <p>Your post text goes here.</p>
+        <div class="vv-subtitle">
+            Beneath the veil of darkness
+        </div>
+
+        <div class="vv-divider"></div>
+
+        <div class="vv-text">
+            <p>Your opening paragraph goes here.</p>
+
             <p>Your second paragraph goes here.</p>
+
+            <p>Your third paragraph goes here.</p>
         </div>
 
-        <div class="vv-post-footer">
-            MALZAIR • POSTING TEMPLATE
+        <div class="vv-divider"></div>
+
+        <div class="vv-footer">
+            WRITTEN IN SHADOWS
+            <div class="vv-ornament"></div>
         </div>
 
     </div>
-
-    <div class="vv-post-image"></div>
-
 </div>
+
 </body>
 </html>
