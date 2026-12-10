@@ -289,78 +289,127 @@
     }
 }
 
+
 /* =========================================
-   ELECTRIC BLUE FLAMES
+   REALISTIC MIDNIGHT BLUE FLAMES
 ========================================= */
 
 .vv-flames {
     position: relative;
     width: 100%;
-    height: 75px;
+    height: 110px;
+    margin-top: -15px;
     display: flex;
     justify-content: space-around;
     align-items: flex-end;
     overflow: hidden;
-    margin-top: 15px;
     pointer-events: none;
     z-index: 3;
 
+    /* Fade flames into the existing gradient */
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.35) 15%,
+        #000 42%,
+        #000 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0,0,0,.35) 15%,
+        #000 42%,
+        #000 100%
+    );
+
     background: linear-gradient(
         to top,
-        rgba(20, 90, 255, .25),
-        transparent
+        rgba(15, 48, 190, .18),
+        rgba(25, 35, 130, .08) 40%,
+        transparent 100%
     );
 }
 
-.vv-flame {
-    width: 35px;
-    height: 65px;
+.vv-flames span {
+    position: relative;
+    display: block;
+    width: 12%;
+    height: 75px;
     flex: 1;
-    margin: 0 3px;
-
-    background: linear-gradient(
-        to top,
-        #1510a8 0%,
-        #164bff 35%,
-        #42cfff 65%,
-        #a9f5ff 85%,
-        transparent 100%
-    );
-
-    border-radius: 50% 50% 20% 20%;
-
-    filter: blur(7px);
-    opacity: .8;
 
     transform-origin: bottom center;
 
-    animation: vv-fire 1.4s ease-in-out infinite alternate;
+    background: linear-gradient(
+        to top,
+        #11105c 0%,
+        #1729c9 22%,
+        #126cff 48%,
+        #48cfff 70%,
+        #d8faff 88%,
+        transparent 100%
+    );
+
+    clip-path: polygon(
+        50% 0%,
+        65% 25%,
+        85% 43%,
+        72% 62%,
+        100% 100%,
+        0% 100%,
+        27% 60%,
+        15% 40%,
+        38% 25%
+    );
+
+    filter: blur(3px) drop-shadow(0 0 10px #167aff);
+
+    opacity: .8;
+
+    animation: vv-flame-dance 1.5s ease-in-out infinite alternate;
 }
 
-.vv-flame:nth-child(even) {
-    height: 45px;
-    animation-delay: -.7s;
+.vv-flames span:nth-child(2n) {
+    height: 95px;
+    animation-delay: -.5s;
+    animation-duration: 1.1s;
 }
 
-.vv-flame:nth-child(3n) {
-    height: 60px;
+.vv-flames span:nth-child(3n) {
+    height: 65px;
+    animation-delay: -.9s;
+    animation-duration: 1.8s;
+}
+
+.vv-flames span:nth-child(4n) {
+    height: 105px;
     animation-delay: -.3s;
 }
 
-@keyframes vv-fire {
+.vv-flames span:nth-child(5n) {
+    height: 80px;
+    animation-delay: -1.2s;
+}
+
+@keyframes vv-flame-dance {
     0% {
-        transform: scaleY(.65) scaleX(.8);
-        opacity: .5;
+        transform: scaleY(.65) scaleX(.8) skewX(-5deg);
+        opacity: .55;
     }
 
-    50% {
-        transform: scaleY(1.1) scaleX(1.15);
-        opacity: 1;
+    35% {
+        transform: scaleY(1.05) scaleX(1.1) skewX(4deg);
+        opacity: .95;
+    }
+
+    70% {
+        transform: scaleY(.8) scaleX(.85) skewX(-3deg);
+        opacity: .7;
     }
 
     100% {
-        transform: scaleY(.75) scaleX(.9);
-        opacity: .7;
+        transform: scaleY(1.15) scaleX(1.05) skewX(6deg);
+        opacity: 1;
     }
 }
 </style>
@@ -423,13 +472,15 @@
 
     </div>
 <div class="vv-flames">
-    <div class="vv-flame"></div>
-    <div class="vv-flame"></div>
-    <div class="vv-flame"></div>
-    <div class="vv-flame"></div>
-    <div class="vv-flame"></div>
-    <div class="vv-flame"></div>
-    <div class="vv-flame"></div>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
 </div>
 </div>
 
