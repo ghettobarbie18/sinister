@@ -211,6 +211,14 @@
     color: #a9a3d7;
 }
 
+.vv-speech {
+   font-size: 16px;
+   color: #E00000;
+   font-family: "Pirata One", system-ui;
+   font-weight: 400;
+   font-style: normal;
+}
+
 /* =========================================
    FOOTER
 ========================================= */
