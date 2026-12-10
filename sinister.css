@@ -279,42 +279,41 @@
 
 
 /* =========================================
-   REALISTIC MIDNIGHT BLUE FLAMES
+   WISPY ELECTRIC BLUE FLAMES
 ========================================= */
 
 .vv-flames {
     position: relative;
     width: 100%;
-    height: 110px;
-    margin-top: -15px;
+    height: 115px;
+    margin-top: -35px;
     display: flex;
-    justify-content: space-around;
     align-items: flex-end;
+    justify-content: space-around;
     overflow: hidden;
     pointer-events: none;
-    z-index: 3;
-
-    /* Fade flames into the existing gradient */
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0,0,0,.35) 15%,
-        #000 42%,
-        #000 100%
-    );
-
-    mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(0,0,0,.35) 15%,
-        #000 42%,
-        #000 100%
-    );
+    z-index: 4;
 
     background: linear-gradient(
         to top,
-        rgba(15, 48, 190, .18),
-        rgba(25, 35, 130, .08) 40%,
+        rgba(24, 45, 180, .18),
+        rgba(30, 35, 130, .07) 40%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        #000 35%,
+        rgba(0,0,0,.8) 65%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to top,
+        #000 0%,
+        #000 35%,
+        rgba(0,0,0,.8) 65%,
         transparent 100%
     );
 }
@@ -322,81 +321,105 @@
 .vv-flames span {
     position: relative;
     display: block;
-    width: 12%;
-    height: 75px;
     flex: 1;
+    height: 100%;
+    transform-origin: bottom center;
+}
+
+/* INDIVIDUAL WISPY FLAMES */
+
+.vv-flames span::before,
+.vv-flames span::after {
+    content: "";
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+
+    width: 24px;
+    height: 110px;
+
+    border-radius: 50% 50% 0 0;
 
     transform-origin: bottom center;
 
     background: linear-gradient(
         to top,
-        #11105c 0%,
-        #1729c9 22%,
-        #126cff 48%,
-        #48cfff 70%,
-        #d8faff 88%,
+        rgba(20, 35, 180, .05),
+        rgba(24, 91, 255, .35) 35%,
+        rgba(64, 174, 255, .55) 65%,
+        rgba(157, 231, 255, .7) 85%,
         transparent 100%
     );
 
-    clip-path: polygon(
-        50% 0%,
-        65% 25%,
-        85% 43%,
-        72% 62%,
-        100% 100%,
-        0% 100%,
-        27% 60%,
-        15% 40%,
-        38% 25%
+    filter: blur(9px);
+
+    animation: vv-wisps 2.4s ease-in-out infinite alternate;
+}
+
+.vv-flames span::after {
+    width: 5px;
+    height: 85px;
+
+    background: linear-gradient(
+        to top,
+        transparent,
+        rgba(39, 116, 255, .3) 35%,
+        rgba(104, 207, 255, .8) 75%,
+        transparent
     );
 
-    filter: blur(3px) drop-shadow(0 0 10px #167aff);
+    filter: blur(3px);
 
-    opacity: .8;
-
-    animation: vv-flame-dance 1.5s ease-in-out infinite alternate;
+    animation: vv-wisps-inner 1.7s ease-in-out infinite alternate;
 }
 
-.vv-flames span:nth-child(2n) {
-    height: 95px;
-    animation-delay: -.5s;
-    animation-duration: 1.1s;
+/* IRREGULAR FLAME MOVEMENT */
+
+.vv-flames span:nth-child(2n)::before {
+    height: 75px;
+    animation-delay: -.8s;
 }
 
-.vv-flames span:nth-child(3n) {
-    height: 65px;
-    animation-delay: -.9s;
-    animation-duration: 1.8s;
-}
-
-.vv-flames span:nth-child(4n) {
+.vv-flames span:nth-child(3n)::before {
     height: 105px;
-    animation-delay: -.3s;
-}
-
-.vv-flames span:nth-child(5n) {
-    height: 80px;
+    width: 16px;
     animation-delay: -1.2s;
 }
 
-@keyframes vv-flame-dance {
+.vv-flames span:nth-child(4n)::before {
+    height: 55px;
+    animation-delay: -.4s;
+}
+
+.vv-flames span:nth-child(2n)::after {
+    animation-delay: -.6s;
+}
+
+@keyframes vv-wisps {
     0% {
-        transform: scaleY(.65) scaleX(.8) skewX(-5deg);
-        opacity: .55;
+        transform: translateX(-50%) rotate(-18deg) scaleX(.55) scaleY(.75);
+        opacity: .35;
     }
 
-    35% {
-        transform: scaleY(1.05) scaleX(1.1) skewX(4deg);
-        opacity: .95;
-    }
-
-    70% {
-        transform: scaleY(.8) scaleX(.85) skewX(-3deg);
-        opacity: .7;
+    50% {
+        transform: translateX(-35%) rotate(12deg) scaleX(1.1) scaleY(1.1);
+        opacity: .8;
     }
 
     100% {
-        transform: scaleY(1.15) scaleX(1.05) skewX(6deg);
-        opacity: 1;
+        transform: translateX(-65%) rotate(-10deg) scaleX(.7) scaleY(.9);
+        opacity: .45;
+    }
+}
+
+@keyframes vv-wisps-inner {
+    0% {
+        transform: translateX(-50%) rotate(15deg) scaleY(.65);
+        opacity: .2;
+    }
+
+    100% {
+        transform: translateX(-20%) rotate(-20deg) scaleY(1.2);
+        opacity: .9;
     }
 }
