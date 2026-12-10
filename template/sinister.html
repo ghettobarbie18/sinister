@@ -291,215 +291,209 @@
 
 /* =========================================
    MIDNIGHT SOVEREIGN
-   CASCADING BLUE FIRE
+   FALLING ASH & EMBERS
 ========================================= */
 
-.vv-flames {
-    position: relative;
+.vv-ash {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 145px;
-    margin-top: -10px;
+    height: 100%;
     overflow: hidden;
     pointer-events: none;
-    z-index: 4;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(35, 67, 210, .18),
-        rgba(24, 37, 135, .08) 55%,
-        transparent 100%
-    );
-
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 40%,
-        rgba(0,0,0,.65) 75%,
-        transparent 100%
-    );
-
-    mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 40%,
-        rgba(0,0,0,.65) 75%,
-        transparent 100%
-    );
+    z-index: 6;
 }
 
-/* CASCADING FLAME SHAPES */
+/* ASH PARTICLES */
 
-.vv-flames span {
+.vv-ash span {
     position: absolute;
-    top: -5px;
+    top: -10px;
     left: var(--x);
 
-    width: var(--w);
-    height: var(--h);
+    width: var(--size);
+    height: var(--size);
 
-    transform-origin: top center;
-
-    background: linear-gradient(
-        to bottom,
-        #a8eaff 0%,
-        #4bbaff 15%,
-        #176cff 38%,
-        #172bb8 65%,
-        rgba(17, 16, 92, .65) 85%,
-        transparent 100%
-    );
-
-    clip-path: polygon(
-        50% 0%,
-        68% 15%,
-        57% 29%,
-        78% 43%,
-        63% 57%,
-        83% 72%,
-        65% 87%,
-        50% 100%,
-        35% 86%,
-        20% 72%,
-        37% 56%,
-        22% 40%,
-        42% 24%
-    );
-
-    filter: blur(2px)
-        drop-shadow(0 0 8px rgba(43, 121, 255, .7));
-
-    animation: vv-falling-fire 1.8s ease-in-out infinite alternate;
-}
-
-/* INNER BLUE-WHITE FIRE */
-
-.vv-flames span::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 40%;
-
-    width: 20%;
-    height: 85%;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(220, 249, 255, .85),
-        rgba(94, 190, 255, .65) 35%,
-        rgba(32, 94, 255, .25) 75%,
-        transparent
-    );
-
-    clip-path: polygon(
-        50% 0%,
-        100% 22%,
-        55% 50%,
-        85% 75%,
-        50% 100%,
-        15% 75%,
-        40% 48%,
-        0% 22%
-    );
-
-    filter: blur(2px);
-}
-
-/* SECONDARY TRAILING FIRE */
-
-.vv-flames span::after {
-    content: "";
-    position: absolute;
-    top: 5px;
-    left: 15%;
-
-    width: 70%;
-    height: 80%;
-
-    background: rgba(47, 109, 255, .3);
-    filter: blur(12px);
     border-radius: 50%;
+
+    background: var(--ash-color);
+
+    box-shadow:
+        0 0 5px var(--ash-glow),
+        0 0 10px var(--ash-glow);
+
+    opacity: 0;
+
+    animation: vv-ash-fall var(--duration) linear infinite;
+    animation-delay: var(--delay);
 }
 
-/* UNEVEN CASCADING LENGTHS */
+/* PARTICLE VARIATIONS */
 
-.vv-flames span:nth-child(1) {
-    --x: 2%;
-    --w: 40px;
-    --h: 75px;
+.vv-ash span:nth-child(1) {
+    --x: 5%;
+    --size: 3px;
+    --duration: 8s;
+    --delay: -2s;
+    --ash-color: #8bcfff;
+    --ash-glow: #318bff;
 }
 
-.vv-flames span:nth-child(2) {
-    --x: 12%;
-    --w: 35px;
-    --h: 120px;
-    animation-delay: -.6s;
+.vv-ash span:nth-child(2) {
+    --x: 13%;
+    --size: 2px;
+    --duration: 11s;
+    --delay: -7s;
+    --ash-color: #aaa5ff;
+    --ash-glow: #6862ff;
 }
 
-.vv-flames span:nth-child(3) {
-    --x: 23%;
-    --w: 45px;
-    --h: 90px;
-    animation-delay: -.9s;
+.vv-ash span:nth-child(3) {
+    --x: 21%;
+    --size: 4px;
+    --duration: 9s;
+    --delay: -4s;
+    --ash-color: #c1eaff;
+    --ash-glow: #559fff;
 }
 
-.vv-flames span:nth-child(4) {
-    --x: 34%;
-    --w: 35px;
-    --h: 130px;
-    animation-delay: -.3s;
+.vv-ash span:nth-child(4) {
+    --x: 29%;
+    --size: 2px;
+    --duration: 12s;
+    --delay: -9s;
+    --ash-color: #777bdc;
+    --ash-glow: #4448a9;
 }
 
-.vv-flames span:nth-child(5) {
-    --x: 46%;
-    --w: 45px;
-    --h: 100px;
-    animation-delay: -.8s;
+.vv-ash span:nth-child(5) {
+    --x: 37%;
+    --size: 3px;
+    --duration: 10s;
+    --delay: -5s;
+    --ash-color: #8bdfff;
+    --ash-glow: #3b9dff;
 }
 
-.vv-flames span:nth-child(6) {
-    --x: 58%;
-    --w: 35px;
-    --h: 115px;
-    animation-delay: -.4s;
+.vv-ash span:nth-child(6) {
+    --x: 45%;
+    --size: 2px;
+    --duration: 7s;
+    --delay: -3s;
+    --ash-color: #c0baff;
+    --ash-glow: #7770ff;
 }
 
-.vv-flames span:nth-child(7) {
+.vv-ash span:nth-child(7) {
+    --x: 53%;
+    --size: 4px;
+    --duration: 13s;
+    --delay: -10s;
+    --ash-color: #9ddcff;
+    --ash-glow: #448bff;
+}
+
+.vv-ash span:nth-child(8) {
+    --x: 61%;
+    --size: 2px;
+    --duration: 9s;
+    --delay: -6s;
+    --ash-color: #aaa5ff;
+    --ash-glow: #6664db;
+}
+
+.vv-ash span:nth-child(9) {
     --x: 69%;
-    --w: 45px;
-    --h: 85px;
-    animation-delay: -.7s;
+    --size: 3px;
+    --duration: 11s;
+    --delay: -8s;
+    --ash-color: #b5eaff;
+    --ash-glow: #4fafff;
 }
 
-.vv-flames span:nth-child(8) {
-    --x: 81%;
-    --w: 35px;
-    --h: 125px;
-    animation-delay: -.2s;
+.vv-ash span:nth-child(10) {
+    --x: 77%;
+    --size: 2px;
+    --duration: 8s;
+    --delay: -4s;
+    --ash-color: #8585ef;
+    --ash-glow: #5352d5;
 }
 
-.vv-flames span:nth-child(9) {
-    --x: 92%;
-    --w: 40px;
-    --h: 95px;
-    animation-delay: -.5s;
+.vv-ash span:nth-child(11) {
+    --x: 85%;
+    --size: 4px;
+    --duration: 12s;
+    --delay: -11s;
+    --ash-color: #a5e2ff;
+    --ash-glow: #468dff;
 }
 
-/* DOWNWARD FLOWING MOVEMENT */
+.vv-ash span:nth-child(12) {
+    --x: 93%;
+    --size: 2px;
+    --duration: 10s;
+    --delay: -5s;
+    --ash-color: #c2bdff;
+    --ash-glow: #7772ff;
+}
 
-@keyframes vv-falling-fire {
+.vv-ash span:nth-child(13) {
+    --x: 17%;
+    --size: 3px;
+    --duration: 14s;
+    --delay: -12s;
+    --ash-color: #8acaff;
+    --ash-glow: #397dff;
+}
+
+.vv-ash span:nth-child(14) {
+    --x: 42%;
+    --size: 2px;
+    --duration: 9s;
+    --delay: -6s;
+    --ash-color: #a5a1ff;
+    --ash-glow: #6660df;
+}
+
+.vv-ash span:nth-child(15) {
+    --x: 73%;
+    --size: 3px;
+    --duration: 13s;
+    --delay: -9s;
+    --ash-color: #b5eaff;
+    --ash-glow: #4e9fff;
+}
+
+/* FLOATING ASH MOVEMENT */
+
+@keyframes vv-ash-fall {
     0% {
-        transform: translateY(-5px) scaleY(.85) scaleX(.9) skewX(-5deg);
-        opacity: .55;
+        transform: translate3d(0, -10px, 0) rotate(0deg);
+        opacity: 0;
     }
 
-    50% {
-        transform: translateY(5px) scaleY(1.08) scaleX(1.05) skewX(5deg);
-        opacity: .95;
+    10% {
+        opacity: .8;
+    }
+
+    35% {
+        transform: translate3d(18px, 35vh, 0) rotate(90deg);
+        opacity: .65;
+    }
+
+    65% {
+        transform: translate3d(-12px, 70vh, 0) rotate(180deg);
+        opacity: .45;
+    }
+
+    90% {
+        opacity: .2;
     }
 
     100% {
-        transform: translateY(2px) scaleY(.95) scaleX(.85) skewX(-3deg);
-        opacity: .7;
+        transform: translate3d(15px, 110vh, 0) rotate(280deg);
+        opacity: 0;
     }
 }
 </style>
@@ -561,16 +555,12 @@
         </div>
 
     </div>
-<div class="vv-flames">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
+<div class="vv-ash">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
 </div>
 </div>
 
