@@ -13,7 +13,7 @@
     position: relative;
     box-sizing: border-box;
     overflow: hidden;
-    border-radius: 100px 100px 0px 0px;
+    border-radius: 100px 100px 15px 15px;
     border: 1px solid #514b9b;
 
     background: linear-gradient(
@@ -38,7 +38,7 @@
     position: absolute;
     inset: 0;
     border: 1px solid rgba(150, 143, 255, .55);
-    border-radius: 18px;
+    border-radius: 100px 100px 15px 15px;
     box-shadow:
         inset 0 0 25px rgba(81, 72, 205, .25),
         inset 0 0 70px rgba(9, 5, 35, .4);
