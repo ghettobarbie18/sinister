@@ -276,34 +276,38 @@
         font-size: 18px;
     }
 }
-
-/* =========================================
-   MIDNIGHT SOVEREIGN
-   FALLING ASH & EMBERS
-========================================= */
-
-.vv-ash {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+.vv-content {
+    position: relative;
     overflow: hidden;
-    pointer-events: none;
-    z-index: 6;
+    isolation: isolate;
 }
 
-/* ASH PARTICLES */
+/* FALLING ASH — GRADIENT AREA ONLY */
+.vv-ash {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(15, 19, 65, 0.08) 35%,
+        rgba(15, 19, 65, 0.18) 100%
+    );
+}
 
 .vv-ash span {
     position: absolute;
     top: -10px;
     left: var(--x);
-
     width: var(--size);
     height: var(--size);
-
     border-radius: 50%;
-
     background: var(--ash-color);
 
     box-shadow:
@@ -311,176 +315,49 @@
         0 0 10px var(--ash-glow);
 
     opacity: 0;
-
     animation: vv-ash-fall var(--duration) linear infinite;
     animation-delay: var(--delay);
 }
 
-/* PARTICLE VARIATIONS */
-
-.vv-ash span:nth-child(1) {
-    --x: 5%;
-    --size: 3px;
-    --duration: 8s;
-    --delay: -2s;
-    --ash-color: #8bcfff;
-    --ash-glow: #318bff;
-}
-
-.vv-ash span:nth-child(2) {
-    --x: 13%;
-    --size: 2px;
-    --duration: 11s;
-    --delay: -7s;
-    --ash-color: #aaa5ff;
-    --ash-glow: #6862ff;
-}
-
-.vv-ash span:nth-child(3) {
-    --x: 21%;
-    --size: 4px;
-    --duration: 9s;
-    --delay: -4s;
-    --ash-color: #c1eaff;
-    --ash-glow: #559fff;
-}
-
-.vv-ash span:nth-child(4) {
-    --x: 29%;
-    --size: 2px;
-    --duration: 12s;
-    --delay: -9s;
-    --ash-color: #777bdc;
-    --ash-glow: #4448a9;
-}
-
-.vv-ash span:nth-child(5) {
-    --x: 37%;
-    --size: 3px;
-    --duration: 10s;
-    --delay: -5s;
-    --ash-color: #8bdfff;
-    --ash-glow: #3b9dff;
-}
-
-.vv-ash span:nth-child(6) {
-    --x: 45%;
-    --size: 2px;
-    --duration: 7s;
-    --delay: -3s;
-    --ash-color: #c0baff;
-    --ash-glow: #7770ff;
-}
-
-.vv-ash span:nth-child(7) {
-    --x: 53%;
-    --size: 4px;
-    --duration: 13s;
-    --delay: -10s;
-    --ash-color: #9ddcff;
-    --ash-glow: #448bff;
-}
-
-.vv-ash span:nth-child(8) {
-    --x: 61%;
-    --size: 2px;
-    --duration: 9s;
-    --delay: -6s;
-    --ash-color: #aaa5ff;
-    --ash-glow: #6664db;
-}
-
-.vv-ash span:nth-child(9) {
-    --x: 69%;
-    --size: 3px;
-    --duration: 11s;
-    --delay: -8s;
-    --ash-color: #b5eaff;
-    --ash-glow: #4fafff;
-}
-
-.vv-ash span:nth-child(10) {
-    --x: 77%;
-    --size: 2px;
-    --duration: 8s;
-    --delay: -4s;
-    --ash-color: #8585ef;
-    --ash-glow: #5352d5;
-}
-
-.vv-ash span:nth-child(11) {
-    --x: 85%;
-    --size: 4px;
-    --duration: 12s;
-    --delay: -11s;
-    --ash-color: #a5e2ff;
-    --ash-glow: #468dff;
-}
-
-.vv-ash span:nth-child(12) {
-    --x: 93%;
-    --size: 2px;
-    --duration: 10s;
-    --delay: -5s;
-    --ash-color: #c2bdff;
-    --ash-glow: #7772ff;
-}
-
-.vv-ash span:nth-child(13) {
-    --x: 17%;
-    --size: 3px;
-    --duration: 14s;
-    --delay: -12s;
-    --ash-color: #8acaff;
-    --ash-glow: #397dff;
-}
-
-.vv-ash span:nth-child(14) {
-    --x: 42%;
-    --size: 2px;
-    --duration: 9s;
-    --delay: -6s;
-    --ash-color: #a5a1ff;
-    --ash-glow: #6660df;
-}
-
-.vv-ash span:nth-child(15) {
-    --x: 73%;
-    --size: 3px;
-    --duration: 13s;
-    --delay: -9s;
-    --ash-color: #b5eaff;
-    --ash-glow: #4e9fff;
-}
-
-/* FLOATING ASH MOVEMENT */
+.vv-ash span:nth-child(1)  { --x: 5%;  --size: 3px; --duration: 7s;  --delay: -2s; --ash-color: #8bcfff; --ash-glow: #438cff; }
+.vv-ash span:nth-child(2)  { --x: 14%; --size: 2px; --duration: 9s;  --delay: -5s; --ash-color: #c1eaff; --ash-glow: #8bcfff; }
+.vv-ash span:nth-child(3)  { --x: 23%; --size: 4px; --duration: 8s;  --delay: -3s; --ash-color: #aaa5ff; --ash-glow: #777bdc; }
+.vv-ash span:nth-child(4)  { --x: 31%; --size: 2px; --duration: 10s; --delay: -7s; --ash-color: #8bcfff; --ash-glow: #438cff; }
+.vv-ash span:nth-child(5)  { --x: 40%; --size: 3px; --duration: 7s;  --delay: -4s; --ash-color: #c1eaff; --ash-glow: #8bcfff; }
+.vv-ash span:nth-child(6)  { --x: 49%; --size: 2px; --duration: 9s;  --delay: -1s; --ash-color: #777bdc; --ash-glow: #777bdc; }
+.vv-ash span:nth-child(7)  { --x: 57%; --size: 4px; --duration: 8s;  --delay: -6s; --ash-color: #8bcfff; --ash-glow: #438cff; }
+.vv-ash span:nth-child(8)  { --x: 65%; --size: 2px; --duration: 11s; --delay: -3s; --ash-color: #aaa5ff; --ash-glow: #777bdc; }
+.vv-ash span:nth-child(9)  { --x: 73%; --size: 3px; --duration: 7s;  --delay: -5s; --ash-color: #c1eaff; --ash-glow: #8bcfff; }
+.vv-ash span:nth-child(10) { --x: 81%; --size: 2px; --duration: 9s;  --delay: -2s; --ash-color: #8bcfff; --ash-glow: #438cff; }
+.vv-ash span:nth-child(11) { --x: 89%; --size: 3px; --duration: 8s;  --delay: -7s; --ash-color: #aaa5ff; --ash-glow: #777bdc; }
+.vv-ash span:nth-child(12) { --x: 96%; --size: 2px; --duration: 10s; --delay: -4s; --ash-color: #c1eaff; --ash-glow: #8bcfff; }
+.vv-ash span:nth-child(13) { --x: 19%; --size: 2px; --duration: 12s; --delay: -8s; --ash-color: #777bdc; --ash-glow: #777bdc; }
+.vv-ash span:nth-child(14) { --x: 61%; --size: 3px; --duration: 10s; --delay: -6s; --ash-color: #8bcfff; --ash-glow: #438cff; }
+.vv-ash span:nth-child(15) { --x: 92%; --size: 2px; --duration: 11s; --delay: -9s; --ash-color: #c1eaff; --ash-glow: #8bcfff; }
 
 @keyframes vv-ash-fall {
     0% {
-        transform: translate3d(0, -10px, 0) rotate(0deg);
+        transform: translate(0, -10px);
         opacity: 0;
     }
-
-    10% {
+    15% {
         opacity: .8;
     }
-
-    35% {
-        transform: translate3d(18px, 35vh, 0) rotate(90deg);
-        opacity: .65;
+    50% {
+        transform: translate(14px, 90px);
+        opacity: .6;
     }
-
-    65% {
-        transform: translate3d(-12px, 70vh, 0) rotate(180deg);
-        opacity: .45;
+    85% {
+        opacity: .3;
     }
-
-    90% {
-        opacity: .2;
-    }
-
     100% {
-        transform: translate3d(15px, 110vh, 0) rotate(280deg);
+        transform: translate(-10px, 220px);
         opacity: 0;
     }
+}
+
+/* Keep writing above the ash */
+.vv-content > *:not(.vv-ash) {
+    position: relative;
+    z-index: 2;
 }
